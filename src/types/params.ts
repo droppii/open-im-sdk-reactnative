@@ -415,6 +415,15 @@ export type OperateMessageParams = {
   clientMsgID: string;
 };
 
+export type ToggleMessageReactionParams = OperateMessageParams & {
+  emoji: string;
+};
+
+export type GetMessagesReactionsParams = {
+  conversationID: string;
+  clientMsgIDs: string[];
+};
+
 export type SearchLocalParams = {
   conversationID: string;
   keywordList: string[];
@@ -432,6 +441,8 @@ export type GetAdvancedHistoryMsgParams = {
   count: number;
   startClientMsgID: string;
   conversationID: string;
+  /** Skip filling isPinned/pinnedTime (one fewer server call) when only the latest message is needed, e.g. conversation previews. */
+  skipPinnedInfo?: boolean;
 };
 
 export type GetAdvancedHistoryMsgAppParams = GetAdvancedHistoryMsgParams & {

@@ -129,12 +129,15 @@ export enum MessageType {
   ClearConversation = 1703,
 
   BusinessNotification = 2001,
+  // Online-only, never stored; delivered via OpenIMEvent.OnRecvTeamSessionMessage
+  TeamSessionMessage = 2002,
 
   // notification
   RevokeMessage = 2101,
   DeleteMsgs = 2102,
   PinMsg = 2103,
   EditMsg = 2104,
+  ReactionNotification = 2105,
   HasReadReceipt = 2200,
 }
 export enum SessionType {

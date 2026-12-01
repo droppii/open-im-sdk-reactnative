@@ -281,6 +281,25 @@ export type GetPinnedMessageListResult = {
   remainingPinCount: number;
   isEnd: boolean;
 };
+export type ReactionUser = {
+  userID: string;
+  nickname: string;
+};
+export type MessageReaction = {
+  emoji: string;
+  count: number;
+  users: ReactionUser[];
+  firstAddedAt: number;
+};
+/** Reactions of one message. Also the result of `toggleMessageReaction` (Go: SetMessageReactionResp). */
+export type MessageReactions = {
+  clientMsgID: string;
+  reactions: MessageReaction[];
+};
+/** Result of `getMessagesReactions` (Go: GetMessagesReactionsResp). */
+export type GetMessagesReactionsResult = {
+  items: MessageReactions[];
+};
 export type CardElem = {
   userID: string;
   nickname: string;

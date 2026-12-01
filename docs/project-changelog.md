@@ -6,6 +6,24 @@ Format: `v<SDK_VERSION>` — `openimsdk-core <CORE_TAG>` — `<DATE>`
 
 ---
 
+## v1.0.0-rc54 — openimsdk-core 0.0.1-rc47 — 2026-12-01
+
+**New API. Bridge updated.**
+
+### Added
+- `toggleMessageReaction({ conversationID, clientMsgID, emoji })` → `MessageReactions` — add/remove the current user's emoji reaction on a message (works for messages not stored locally: core loads them from the server by seq)
+- `getMessagesReactions({ conversationID, clientMsgIDs })` → `GetMessagesReactionsResult` (`{ items: MessageReactions[] }`) — reactions of several messages
+- `OpenIMEvent.OnRecvMessageReactionChanged` → `{ clientMsgID, reactions: MessageReaction[] }` — same payload as the web SDK
+- `OpenIMEvent.OnRecvTeamSessionMessage` → `detail` JSON string — online-only team session message for team members not in the group (CustomBusinessListener)
+- Types `ReactionUser`, `MessageReaction`, `MessageReactions`, `GetMessagesReactionsResult`, `ToggleMessageReactionParams`, `GetMessagesReactionsParams`
+- `MessageType.TeamSessionMessage = 2002`, `MessageType.ReactionNotification = 2105`
+
+### Changed
+- `GetAdvancedHistoryMsgParams.skipPinnedInfo?: boolean` — skip the pinned-info server call when only the latest message is needed
+- Core internal: fewer duplicate API calls when opening a thread / incremental sync (pinned msgs, users, groups) [FIX-37, FIX-48]; group member role refresh after reload [DROPPII-31669]; reaction no longer fails 1004 for messages missing locally [FIX-25]
+
+---
+
 ## v1.0.0-rc53 — openimsdk-core 0.0.1-rc46 — 2026-11-21
 
 **New API. Bridge updated.**

@@ -73,6 +73,7 @@ RCT_EXPORT_MODULE()
   @"onRecvOnlineOnlyMessage",
   @"onRecvMessagePinned",
   @"onRecvMessageEdited",
+  @"onRecvMessageReactionChanged",
   @"onRecvMessageExtensionsAdded",
   @"onRecvMessageExtensionsChanged",
   @"onRecvMessageExtensionsDeleted",
@@ -112,6 +113,7 @@ RCT_EXPORT_MODULE()
   @"onReceiveNewMessages",
   @"onReceiveOfflineNewMessages",
   @"onRecvCustomBusinessMessage",
+  @"onRecvTeamSessionMessage",
   @"onNetworkLog",
   @"uploadOnProgress"
   ];
@@ -864,6 +866,28 @@ RCT_EXPORT_METHOD(editMessage:(NSDictionary *)options operationID:(NSString *)op
     Open_im_sdkEditMessage(proxy, operationID, conversationID, clientMsgID, content);
 }
 
+RCT_EXPORT_METHOD(toggleMessageReaction:(NSDictionary *)options operationID:(NSString *)operationID resolver:(RCTPromiseResolveBlock)resolver rejecter:(RCTPromiseRejectBlock)rejecter) {
+    RNCallbackProxy *proxy = [[RNCallbackProxy alloc] initWithCallback:resolver rejecter:rejecter];
+    NSString *conversationID = options[@"conversationID"];
+    NSString *clientMsgID = options[@"clientMsgID"];
+    NSString *emoji = options[@"emoji"];
+
+    Open_im_sdkToggleMessageReaction(proxy, operationID, conversationID, clientMsgID, emoji);
+}
+
+RCT_EXPORT_METHOD(getMessagesReactions:(NSDictionary *)options operationID:(NSString *)operationID resolver:(RCTPromiseResolveBlock)resolver rejecter:(RCTPromiseRejectBlock)rejecter) {
+    RNCallbackProxy *proxy = [[RNCallbackProxy alloc] initWithCallback:resolver rejecter:rejecter];
+    NSString *conversationID = options[@"conversationID"];
+    id clientMsgIDs = options[@"clientMsgIDs"];
+    if (![clientMsgIDs isKindOfClass:[NSArray class]]) {
+        clientMsgIDs = @[];
+    }
+    NSData *data = [NSJSONSerialization dataWithJSONObject:clientMsgIDs options:0 error:nil];
+    NSString *clientMsgIDsJSON = data ? [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding] : @"[]";
+
+    Open_im_sdkGetMessagesReactions(proxy, operationID, conversationID, clientMsgIDsJSON);
+}
+
 RCT_EXPORT_METHOD(searchConversation:(NSString *)searchParams operationID:(NSString *)operationID resolver:(RCTPromiseResolveBlock)resolve rejecter:(RCTPromiseRejectBlock)reject) {
     RNCallbackProxy *proxy = [[RNCallbackProxy alloc] initWithCallback:resolve rejecter:reject];
 
@@ -1529,6 +1553,15 @@ RCT_EXPORT_METHOD(uploadFile:(NSDictionary *)reqData operationID:(NSString *)ope
     [self pushEvent:@"onRecvMessageEdited" data:messageDict];
 }
 
+// Same payload as the web SDK: { clientMsgID, reactions: MessageReaction[] }.
+- (void)onRecvMessageReactionChanged:(NSString * _Nullable)clientMsgID reactions:(NSString * _Nullable)reactions {
+    NSArray *reactionList = [self parseJsonStr2Array:reactions];
+    if (![reactionList isKindOfClass:[NSArray class]]) {
+        reactionList = @[];
+    }
+    [self pushEvent:@"onRecvMessageReactionChanged" data:@{@"clientMsgID": clientMsgID ?: @"", @"reactions": reactionList}];
+}
+
 // -------------------- Open_im_sdkOnFriendshipListener --------------------
 
 - (void)onBlackAdded:(NSString * _Nullable)blackInfo {
@@ -1680,6 +1713,10 @@ RCT_EXPORT_METHOD(uploadFile:(NSDictionary *)reqData operationID:(NSString *)ope
 
 - (void)onRecvCustomBusinessMessage:(NSString* _Nullable)receiveCustomBusinessMessage{
     [self pushEvent:@"onRecvCustomBusinessMessage" data:receiveCustomBusinessMessage];
+}
+
+- (void)onRecvTeamSessionMessage:(NSString* _Nullable)teamSessionMessage{
+    [self pushEvent:@"onRecvTeamSessionMessage" data:teamSessionMessage];
 }
 
 - (void)onNetworkLog:(NSString* _Nullable)logJSON {
