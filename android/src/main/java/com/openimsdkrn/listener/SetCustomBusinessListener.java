@@ -16,4 +16,9 @@ public class SetCustomBusinessListener extends Emitter implements OnCustomBusine
   public void onRecvCustomBusinessMessage(String s) {
     send(ctx, "onRecvCustomBusinessMessage", s);
   }
+
+  @Override
+  public void onRecvTeamSessionMessage(String s) {
+    send(ctx, "onRecvTeamSessionMessage", s);
+  }
 }

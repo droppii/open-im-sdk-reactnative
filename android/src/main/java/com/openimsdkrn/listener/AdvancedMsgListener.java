@@ -1,6 +1,9 @@
 package com.openimsdkrn.listener;
 
+import com.alibaba.fastjson.JSON;
+import com.facebook.react.bridge.Arguments;
 import com.facebook.react.bridge.ReactApplicationContext;
+import com.facebook.react.bridge.WritableMap;
 
 import com.openimsdkrn.utils.Emitter;
 import open_im_sdk_callback.OnAdvancedMsgListener;
@@ -50,5 +53,15 @@ public class AdvancedMsgListener extends Emitter implements OnAdvancedMsgListene
   @Override
   public void onRecvMessageEdited(String s) {
     send(ctx,"onRecvMessageEdited",jsonStringToMap(s));
+  }
+
+  @Override
+  public void onRecvMessageReactionChanged(String clientMsgID, String reactions) {
+    WritableMap data = Arguments.createMap();
+    data.putString("clientMsgID", clientMsgID);
+    data.putArray("reactions", reactions == null || reactions.isEmpty()
+      ? Arguments.createArray()
+      : convertJsonToArray(JSON.parseArray(reactions)));
+    send(ctx,"onRecvMessageReactionChanged",data);
   }
 }

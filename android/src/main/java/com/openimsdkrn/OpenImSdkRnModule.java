@@ -754,6 +754,17 @@ public class OpenImSdkRnModule extends ReactContextBaseJavaModule {
   }
 
   @ReactMethod
+  public void toggleMessageReaction(ReadableMap options, String operationID, Promise promise) {
+    Open_im_sdk.toggleMessageReaction(new BaseImpl(promise), operationID, options.getString("conversationID"),
+      options.getString("clientMsgID"), options.getString("emoji"));
+  }
+
+  @ReactMethod
+  public void getMessagesReactions(String conversationID, String clientMsgIDsJSON, String operationID, Promise promise) {
+    Open_im_sdk.getMessagesReactions(new BaseImpl(promise), operationID, conversationID, clientMsgIDsJSON);
+  }
+
+  @ReactMethod
   public void searchConversation(String searchParams, String operationID, Promise promise) {
     Open_im_sdk.searchConversation(new BaseImpl(promise), operationID, searchParams);
   }
