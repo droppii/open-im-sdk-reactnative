@@ -44,6 +44,8 @@ import {
   OffsetParams,
   OperateGroupParams,
   OperateMessageParams,
+  ToggleMessageReactionParams,
+  GetMessagesReactionsParams,
   PinConversationParams,
   QuoteMsgParams,
   RemarkFriendParams,
@@ -649,6 +651,15 @@ class OpenIMSDK extends Emitter {
 
   editMessage(params: OperateMessageParams & { content: string }, operationID: string = id()) {
     return this.invoke(NativeOpenIMSDK.editMessage, [params, operationID]);
+  }
+
+  /** Adds the emoji reaction of the current user, or removes it when already present. */
+  toggleMessageReaction(params: ToggleMessageReactionParams, operationID: string = id()) {
+    return this.invoke(NativeOpenIMSDK.toggleMessageReaction, [params, operationID]);
+  }
+
+  getMessagesReactions(params: GetMessagesReactionsParams, operationID: string = id()) {
+    return this.invoke(NativeOpenIMSDK.getMessagesReactions, [params, operationID]);
   }
 
   deleteMessage(params: OperateMessageParams, operationID: string = id()) {

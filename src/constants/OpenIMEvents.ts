@@ -18,6 +18,7 @@ export const OpenIMEvent = {
   OnNewRecvMessageRevoked: 'onNewRecvMessageRevoked',
   OnRecvMessagePinned: 'onRecvMessagePinned',
   OnRecvMessageEdited: 'onRecvMessageEdited',
+  OnRecvMessageReactionChanged: 'onRecvMessageReactionChanged',
   // OnRecvMessageRevoked: 'onRecvMessageRevoked', // iOS only
   // OnRecvMessageExtensionsAdded: 'onRecvMessageExtensionsAdded', // iOS only
   // OnRecvMessageExtensionsChanged: 'onRecvMessageExtensionsChanged', // iOS only
@@ -56,6 +57,7 @@ export const OpenIMEvent = {
   SendMessageProgress: 'SendMessageProgress',
   UploadComplete: 'uploadComplete',
   OnRecvCustomBusinessMessage: 'onRecvCustomBusinessMessage',
+  OnRecvTeamSessionMessage: 'onRecvTeamSessionMessage',
   UploadOnProgress: 'uploadOnProgress',
   OnNetworkLog: 'onNetworkLog',
   // OnReceiveNewMessages: 'onReceiveNewMessages', // iOS only

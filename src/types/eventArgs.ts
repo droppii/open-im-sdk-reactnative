@@ -11,6 +11,7 @@ import {
   GroupMemberItem,
   MessageItem,
   MessagePinned,
+  MessageReactions,
   ReceiptInfo,
   RevokedInfo,
   SelfUserInfo,
@@ -57,6 +58,7 @@ export type EventCallbackArgsMap = {
   [OpenIMEvent.OnNewRecvMessageRevoked]: [revokedInfo: RevokedInfo];
   [OpenIMEvent.OnRecvMessagePinned]: [messagePinned: MessagePinned];
   [OpenIMEvent.OnRecvMessageEdited]: [message: MessageItem];
+  [OpenIMEvent.OnRecvMessageReactionChanged]: [changed: MessageReactions];
 
   [OpenIMEvent.OnConversationChanged]: [conversations: ConversationItem[]];
   [OpenIMEvent.OnInputStatusChanged]: [inputStatus: ConversationInputStatus];
@@ -91,6 +93,8 @@ export type EventCallbackArgsMap = {
   [OpenIMEvent.SendMessageProgress]: [info: { progress: number; message: MessageItem }];
   [OpenIMEvent.UploadComplete]: [payload: { data: { fileSize: number; streamSize: number; storageSize: number; operationID: string } }];
   [OpenIMEvent.OnRecvCustomBusinessMessage]: [data: any]; // FIXME: Type is unknown.
+  // JSON string: the `detail` of a TeamSessionMessage (2002), online-only, pushed to team members not in the group.
+  [OpenIMEvent.OnRecvTeamSessionMessage]: [detail: string];
   [OpenIMEvent.UploadOnProgress]: [payload: { current: number; size: number, operationID: string }];
   // JSON-encoded NetworkLogEntry; debug-only, emitted when InitOptions.networkLogEnabled is true.
   [OpenIMEvent.OnNetworkLog]: [logJSON: string];

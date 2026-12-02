@@ -20,6 +20,8 @@ import {
   PinnedMsgInfo,
   GetPinnedMessageListResult,
   SearchPublicGroupsResult,
+  MessageReactions,
+  GetMessagesReactionsResult,
 } from './types/entity';
 import { LoginStatus, MessageReceiveOptType } from './types/enum';
 import {
@@ -64,6 +66,8 @@ import {
   OffsetParams,
   OperateGroupParams,
   OperateMessageParams,
+  ToggleMessageReactionParams,
+  GetMessagesReactionsParams,
   PinConversationParams,
   QuoteMsgParams,
   RemarkFriendParams,
@@ -523,6 +527,14 @@ export interface NativeOpenIMSDKInterface {
     params: OperateMessageParams & { content: string },
     operationID: string
   ) => Promise<MessageItem>;
+  toggleMessageReaction: (
+    params: ToggleMessageReactionParams,
+    operationID: string
+  ) => Promise<MessageReactions>;
+  getMessagesReactions: (
+    params: GetMessagesReactionsParams,
+    operationID: string
+  ) => Promise<GetMessagesReactionsResult>;
   deleteMessage: (
     params: OperateMessageParams,
     operationID: string

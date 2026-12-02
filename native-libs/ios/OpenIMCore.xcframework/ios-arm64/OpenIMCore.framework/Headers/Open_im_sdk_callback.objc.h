@@ -59,6 +59,7 @@
 - (void)onRecvC2CReadReceipt:(NSString* _Nullable)msgReceiptList;
 - (void)onRecvMessageEdited:(NSString* _Nullable)messageEdited;
 - (void)onRecvMessagePinned:(NSString* _Nullable)messagePinned;
+- (void)onRecvMessageReactionChanged:(NSString* _Nullable)clientMsgID reactions:(NSString* _Nullable)reactions;
 - (void)onRecvNewMessage:(NSString* _Nullable)message;
 - (void)onRecvOfflineNewMessage:(NSString* _Nullable)message;
 - (void)onRecvOnlineOnlyMessage:(NSString* _Nullable)message;
@@ -95,6 +96,7 @@
 
 @protocol Open_im_sdk_callbackOnCustomBusinessListener <NSObject>
 - (void)onRecvCustomBusinessMessage:(NSString* _Nullable)businessMessage;
+- (void)onRecvTeamSessionMessage:(NSString* _Nullable)teamSessionMessage;
 @end
 
 @protocol Open_im_sdk_callbackOnFriendshipListener <NSObject>
@@ -299,6 +301,7 @@
 - (void)onRecvC2CReadReceipt:(NSString* _Nullable)msgReceiptList;
 - (void)onRecvMessageEdited:(NSString* _Nullable)messageEdited;
 - (void)onRecvMessagePinned:(NSString* _Nullable)messagePinned;
+- (void)onRecvMessageReactionChanged:(NSString* _Nullable)clientMsgID reactions:(NSString* _Nullable)reactions;
 - (void)onRecvNewMessage:(NSString* _Nullable)message;
 - (void)onRecvOfflineNewMessage:(NSString* _Nullable)message;
 - (void)onRecvOnlineOnlyMessage:(NSString* _Nullable)message;
@@ -359,6 +362,7 @@ been handed to the crash reporter. It is called on Go threads and must not throw
 
 - (nonnull instancetype)initWithRef:(_Nonnull id)ref;
 - (void)onRecvCustomBusinessMessage:(NSString* _Nullable)businessMessage;
+- (void)onRecvTeamSessionMessage:(NSString* _Nullable)teamSessionMessage;
 @end
 
 @interface Open_im_sdk_callbackOnFriendshipListener : NSObject <goSeqRefInterface, Open_im_sdk_callbackOnFriendshipListener> {
