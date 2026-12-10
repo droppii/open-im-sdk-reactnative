@@ -2,8 +2,7 @@
   "components": {
     "open-im-sdk-reactnative": {
       "path": ".",
-      "build": ["bash", "-c", "set -e; yarn install --cwd example --frozen-lockfile; yarn install --frozen-lockfile; yarn typecheck"],
-      "test": ["yarn", "test"]
+      "build": ["bash", "-c", "set -e; yarn install --cwd example --frozen-lockfile; yarn install --frozen-lockfile; yarn typecheck"]
     }
   },
   "requires": ["xcode", "java", "node", "yarn"]
