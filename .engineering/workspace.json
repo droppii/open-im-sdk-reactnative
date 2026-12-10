@@ -1,0 +1,10 @@
+{
+  "components": {
+    "open-im-sdk-reactnative": {
+      "path": ".",
+      "build": ["yarn", "typecheck"],
+      "test": ["yarn", "test"]
+    }
+  },
+  "requires": ["xcode", "java", "node", "yarn"]
+}
