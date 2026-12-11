@@ -1,6 +1,7 @@
 #import "OpenIMCoreCrashReporter.h"
 
 #import <objc/message.h>
+#import <stdatomic.h>
 
 @import OpenIMCore;
 
@@ -29,6 +30,11 @@
 
 static NSString *const OIMCoreTag = @"[OpenIMCore]";
 static const NSUInteger OIMBugsnagSeverityError = 0;
+static const NSUInteger OIMBugsnagSeverityWarning = 1;
+// openimsdk-core sdkerrs.RegionNotSupportedError: the gateway refuses chat to the client's region (HTTP 451).
+static const int32_t OIMRegionNotSupportedError = 10451;
+// Set once Bugsnag took the 10451 event of this process.
+static atomic_bool OIMRegionNotSupportedReported = false;
 
 @interface OpenIMCoreCrashReporter () <Open_im_sdk_callbackOnCrashReportListener>
 @end
@@ -55,6 +61,66 @@ static const NSUInteger OIMBugsnagSeverityError = 0;
     id value = [[NSBundle mainBundle] objectForInfoDictionaryKey:@"OpenIMEnableCoreCrashTrigger"];
     return [value respondsToSelector:@selector(boolValue)] && [value boolValue];
 #endif
+}
+
+// Chat refused to the client's region does not crash the core, so its crash trail alone never reaches
+// Bugsnag. The report counts as done only when Bugsnag took the event; otherwise a later 10451 tries again.
++ (void)onConnectFailed:(int32_t)errCode errMsg:(nullable NSString *)errMsg {
+    if (errCode != OIMRegionNotSupportedError) {
+        return;
+    }
+    bool expected = false;
+    if (!atomic_compare_exchange_strong(&OIMRegionNotSupportedReported, &expected, true)) {
+        return;
+    }
+    BOOL sent = NO;
+    @try {
+        sent = [self notifyBugsnagRegionNotSupported:errCode errMsg:(errMsg ?: @"")];
+        if (!sent) {
+            NSLog(@"%@ Bugsnag is not available; OnConnectFailed %d was only logged: %@", OIMCoreTag, errCode, errMsg);
+        }
+    } @catch (NSException *exception) {
+        NSLog(@"%@ reporting OnConnectFailed %d failed: %@", OIMCoreTag, errCode, exception);
+    } @finally {
+        if (!sent) {
+            atomic_store(&OIMRegionNotSupportedReported, false);
+        }
+    }
+}
+
+// A handled warning carrying only what the core reported; no user data is added here.
++ (BOOL)notifyBugsnagRegionNotSupported:(int32_t)errCode errMsg:(NSString *)errMsg {
+    Class bugsnag = NSClassFromString(@"Bugsnag");
+    if (bugsnag == nil || ![bugsnag respondsToSelector:@selector(isStarted)] ||
+        ![bugsnag respondsToSelector:@selector(notifyError:block:)]) {
+        return NO;
+    }
+    if (!((BOOL (*)(id, SEL))objc_msgSend)(bugsnag, @selector(isStarted))) {
+        return NO;
+    }
+
+    NSString *errorClass = @"OpenIMRegionNotSupported";
+    NSString *message = [NSString stringWithFormat:@"OnConnectFailed %d: %@", errCode, errMsg];
+    NSDictionary *metadata = @{@"errCode" : @(errCode), @"errMsg" : errMsg};
+    NSError *error = [NSError errorWithDomain:errorClass code:errCode userInfo:@{NSLocalizedDescriptionKey : message}];
+
+    BOOL (^block)(id) = ^BOOL(id rawEvent) {
+        id<OIMBugsnagEvent> event = rawEvent;
+        @try {
+            [event addMetadata:metadata toSection:@"openim_core"];
+            event.context = @"onConnectFailed";
+            event.groupingHash = errorClass;
+            event.severity = OIMBugsnagSeverityWarning;
+            id<OIMBugsnagError> bsgError = event.errors.firstObject;
+            bsgError.errorClass = errorClass;
+            bsgError.errorMessage = message;
+        } @catch (NSException *exception) {
+            NSLog(@"%@ customizing the Bugsnag event failed: %@", OIMCoreTag, exception);
+        }
+        return YES;
+    };
+    ((void (*)(id, SEL, NSError *, id))objc_msgSend)(bugsnag, @selector(notifyError:block:), error, block);
+    return YES;
 }
 
 + (nullable NSString *)crashDirectory {

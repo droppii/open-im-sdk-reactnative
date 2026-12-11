@@ -6,6 +6,17 @@ Format: `v<SDK_VERSION>` — `openimsdk-core <CORE_TAG>` — `<DATE>`
 
 ---
 
+## v1.0.0-rc55 — openimsdk-core 0.0.1-rc48 — 2026-12-11
+
+**No new API. Bridge unchanged.**
+
+### Changed
+- Core: when the gateway refuses chat to the client's region (HTTP 451, errCode `10451`, `RegionNotSupportedError`), core stops reconnecting, calls `OnConnectFailed(10451, errMsg)` once and logs out. JS still receives `OpenIMEvent.OnConnectFailed` with `{ errCode: 10451, errMsg }`; no new TS constant
+- Native (Android, iOS): `onConnectFailed` with errCode `10451` sends one handled Bugsnag event (severity `warning`, error class `OpenIMRegionNotSupported`, metadata `openim_core.errCode` / `errMsg`) per app process, through the existing core crash reporter. Apps without Bugsnag, or before Bugsnag starts, only log it and the next `10451` tries again. Other error codes are not reported
+- `MessageType` full audit: no content type missing
+
+---
+
 ## v1.0.0-rc54 — openimsdk-core 0.0.1-rc47 — 2026-12-01
 
 **New API. Bridge updated.**
