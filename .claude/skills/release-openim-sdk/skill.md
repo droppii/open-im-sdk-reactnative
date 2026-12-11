@@ -116,11 +116,7 @@ Then save the current tag so the next build knows where to diff from:
 echo "$SOURCE_TAG" > "$RN_DIR/.last-core-tag"
 ```
 
-Add `.last-core-tag` to `.gitignore` if it isn't already tracked (check with `git ls-files .last-core-tag`). If not tracked, append it:
-
-```bash
-grep -qxF '.last-core-tag' "$RN_DIR/.gitignore" || echo '.last-core-tag' >> "$RN_DIR/.gitignore"
-```
+`.last-core-tag` is tracked: commit it together with the release. Do not add it to `.gitignore`; a tracked file that is also ignored looks like a committed build output, and tools that drop such changes would leave the old tag in the release.
 
 ---
 
