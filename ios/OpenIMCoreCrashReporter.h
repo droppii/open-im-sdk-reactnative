@@ -13,6 +13,10 @@ NS_ASSUME_NONNULL_BEGIN
 /// to true in its Info.plist (e.g. only for staging).
 + (BOOL)isTriggerAllowed;
 
+/// Reports OnConnectFailed(10451) (chat refused to the client's region) to Bugsnag as a handled
+/// warning, once per process; other codes are ignored. Never throws.
++ (void)onConnectFailed:(int32_t)errCode errMsg:(nullable NSString *)errMsg;
+
 @end
 
 NS_ASSUME_NONNULL_END

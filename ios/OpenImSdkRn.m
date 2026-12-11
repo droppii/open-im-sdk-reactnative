@@ -1470,6 +1470,7 @@ RCT_EXPORT_METHOD(uploadFile:(NSDictionary *)reqData operationID:(NSString *)ope
     };
 
     [self pushEvent:@"onConnectFailed" data:data];
+    [OpenIMCoreCrashReporter onConnectFailed:errCode errMsg:errMsg];
 }
 
  // -------------------- Open_im_sdkUserListener --------------------

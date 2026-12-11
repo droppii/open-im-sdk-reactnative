@@ -7,6 +7,7 @@ import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.WritableMap;
 
 import com.facebook.react.bridge.WritableNativeMap;
+import com.openimsdkrn.crash.CoreCrashReporter;
 import com.openimsdkrn.utils.Emitter;
 
 import open_im_sdk_callback.OnConnListener;
@@ -24,6 +25,7 @@ public class InitSDKListener extends Emitter implements OnConnListener {
     params.putInt("errCode", (int) errCode);
     params.putString("errMsg", errMsg);
     send(ctx, "onConnectFailed", params);
+    CoreCrashReporter.onConnectFailed(errCode, errMsg);
   }
 
   @Override
