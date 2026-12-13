@@ -1,4 +1,4 @@
-import { OpenIMEventBaseErrorType } from 'src/errors/OpenIMEventError';
+import type { OpenIMEventBaseErrorType } from '../errors/OpenIMEventError';
 import { OpenIMEvent, OpenIMEventName } from '../constants/OpenIMEvents';
 import {
   BlackUserItem,
