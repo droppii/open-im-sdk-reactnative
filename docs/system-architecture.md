@@ -294,9 +294,10 @@ interface AtTextElem {
 
 ### Not Implemented / Stubbed Out
 
-1. **Android `SetCustomBusinessListener`** / **iOS `OnSignalingListener`**
-   - Code paths exist but are never wired to events
+1. **`OnSignalingListener` (Android and iOS)**
+   - Android `OnSignalingListener.java` is fully commented out; iOS does not register a signaling listener
    - Reserved for future signaling (call, video) features
+   - `SetCustomBusinessListener` is wired on both platforms (`onRecvCustomBusinessMessage`)
 
 2. **`UploadFileCallbackProxy` Sub-Callbacks**
    - Most progress sub-callbacks are no-ops
