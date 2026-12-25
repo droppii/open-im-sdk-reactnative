@@ -46,6 +46,7 @@ import {
   OperateMessageParams,
   ToggleMessageReactionParams,
   GetMessagesReactionsParams,
+  GetClientMsgIDsBySeqsParams,
   PinConversationParams,
   QuoteMsgParams,
   RemarkFriendParams,
@@ -715,6 +716,14 @@ class OpenIMSDK extends Emitter {
 
   getFirstUnreadMessage(conversationID: string, operationID: string = id()) {
     return this.invoke(NativeOpenIMSDK.getFirstUnreadMessage, [conversationID, operationID]);
+  }
+
+  /**
+   * clientMsgID of the messages at `seqs` in a conversation (local first, then the server).
+   * Rejects with errCode 10002 when `conversationID` is empty, `seqs` is empty or a seq is not positive.
+   */
+  getClientMsgIDsBySeqs(params: GetClientMsgIDsBySeqsParams, operationID: string = id()) {
+    return this.invoke(NativeOpenIMSDK.getClientMsgIDsBySeqs, [params, operationID]);
   }
 
   findMessageList(params: FindMessageParams[], operationID: string = id()) {

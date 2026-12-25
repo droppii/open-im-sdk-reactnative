@@ -47,6 +47,9 @@ public class OpenImSdkRnModule extends ReactContextBaseJavaModule {
     return "OpenIMSDKRN";
   }
 
+  // sdkerrs.ErrArgs of openimsdk-core.
+  private static final String ERR_ARGS_CODE = "10002";
+
   private int listenerCount = 0;
 
   private String map2string(ReadableMap map) {
@@ -739,6 +742,26 @@ public class OpenImSdkRnModule extends ReactContextBaseJavaModule {
   @ReactMethod
   public void getFirstUnreadMessage(String conversationID, String operationID, Promise promise) {
     Open_im_sdk.getFirstUnreadMessage(new BaseImpl(promise), operationID, conversationID);
+  }
+
+  @ReactMethod
+  public void getClientMsgIDsBySeqs(ReadableMap options, String operationID, Promise promise) {
+    // JS numbers arrive as doubles; fastjson would write 1.0, which the core cannot decode into int64.
+    ReadableArray seqs = options.hasKey("seqs") ? options.getArray("seqs") : null;
+    ArrayList<Long> seqList = new ArrayList<>();
+    if (seqs != null) {
+      for (int i = 0; i < seqs.size(); i++) {
+        double seq = seqs.getDouble(i);
+        if (seq != Math.rint(seq) || Double.isInfinite(seq)) {
+          // Same code as the core's ErrArgs, so callers handle one invalid-argument error.
+          promise.reject(ERR_ARGS_CODE, "seq must be an integer");
+          return;
+        }
+        seqList.add((long) seq);
+      }
+    }
+    Open_im_sdk.getClientMsgIDsBySeqs(new BaseImpl(promise), operationID, options.getString("conversationID"),
+      JSON.toJSONString(seqList));
   }
 
   @ReactMethod

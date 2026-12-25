@@ -22,6 +22,7 @@ import {
   SearchPublicGroupsResult,
   MessageReactions,
   GetMessagesReactionsResult,
+  GetClientMsgIDsBySeqsResult,
 } from './types/entity';
 import { LoginStatus, MessageReceiveOptType } from './types/enum';
 import {
@@ -68,6 +69,7 @@ import {
   OperateMessageParams,
   ToggleMessageReactionParams,
   GetMessagesReactionsParams,
+  GetClientMsgIDsBySeqsParams,
   PinConversationParams,
   QuoteMsgParams,
   RemarkFriendParams,
@@ -569,6 +571,10 @@ export interface NativeOpenIMSDKInterface {
     conversationID: string,
     operationID: string
   ) => Promise<GetFirstUnreadMessageResult>;
+  getClientMsgIDsBySeqs: (
+    params: GetClientMsgIDsBySeqsParams,
+    operationID: string
+  ) => Promise<GetClientMsgIDsBySeqsResult>;
   findMessageList: (
     params: FindMessageParams[],
     operationID: string

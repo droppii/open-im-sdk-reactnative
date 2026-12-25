@@ -835,6 +835,29 @@ RCT_EXPORT_METHOD(getFirstUnreadMessage:(NSString *)conversationID operationID:(
     Open_im_sdkGetFirstUnreadMessage(proxy, operationID, conversationID);
 }
 
+RCT_EXPORT_METHOD(getClientMsgIDsBySeqs:(NSDictionary *)options operationID:(NSString *)operationID resolver:(RCTPromiseResolveBlock)resolver rejecter:(RCTPromiseRejectBlock)rejecter) {
+    RNCallbackProxy *proxy = [[RNCallbackProxy alloc] initWithCallback:resolver rejecter:rejecter];
+    NSString *conversationID = options[@"conversationID"];
+    id seqs = options[@"seqs"];
+    NSMutableArray<NSNumber *> *seqList = [NSMutableArray array];
+    if ([seqs isKindOfClass:[NSArray class]]) {
+        for (id seq in (NSArray *)seqs) {
+            double value = [seq isKindOfClass:[NSNumber class]] ? [seq doubleValue] : NAN;
+            if (!isfinite(value) || value != rint(value)) {
+                // "10002" is the core's ErrArgs, so callers handle one invalid-argument error.
+                rejecter(@"10002", @"seq must be an integer", nil);
+                return;
+            }
+            // Integer NSNumber so the JSON holds 1, not 1.0: the core decodes seqs into int64.
+            [seqList addObject:@((long long)value)];
+        }
+    }
+    NSData *data = [NSJSONSerialization dataWithJSONObject:seqList options:0 error:nil];
+    NSString *seqsJSON = data ? [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding] : @"[]";
+
+    Open_im_sdkGetClientMsgIDsBySeqs(proxy, operationID, conversationID, seqsJSON);
+}
+
 RCT_EXPORT_METHOD(getAdvancedHistoryMessageListApp:(NSDictionary *)findOptions operationID:(NSString *)operationID resolver:(RCTPromiseResolveBlock)resolver rejecter:(RCTPromiseRejectBlock)rejecter) {
     RNCallbackProxy *proxy = [[RNCallbackProxy alloc] initWithCallback:resolver rejecter:rejecter];
     NSString *findOptionsJson = [findOptions json];

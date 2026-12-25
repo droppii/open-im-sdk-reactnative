@@ -300,6 +300,13 @@ export type MessageReactions = {
 export type GetMessagesReactionsResult = {
   items: MessageReactions[];
 };
+/**
+ * Result of `getClientMsgIDsBySeqs` (Go: GetClientMsgIDsBySeqsCallback).
+ * Key: seq as a decimal string; value: clientMsgID. A seq without a message is absent.
+ */
+export type GetClientMsgIDsBySeqsResult = {
+  clientMsgIDs: Record<string, string>;
+};
 export type CardElem = {
   userID: string;
   nickname: string;
