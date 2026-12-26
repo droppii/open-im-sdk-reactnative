@@ -424,6 +424,12 @@ export type GetMessagesReactionsParams = {
   clientMsgIDs: string[];
 };
 
+/** Params of `getClientMsgIDsBySeqs`. `seqs` are positive integers; duplicates are ignored by the core. */
+export type GetClientMsgIDsBySeqsParams = {
+  conversationID: string;
+  seqs: number[];
+};
+
 export type SearchLocalParams = {
   conversationID: string;
   keywordList: string[];

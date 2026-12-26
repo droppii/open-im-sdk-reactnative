@@ -193,6 +193,7 @@ const sdk = OpenIMSDK.getInstance();
 | `getConversationIDBySessionType(params, operationID?)` | [`GetOneConversationParams`](#getoneconversationparams) | `Promise<string>` |
 | `getTotalUnreadMsgCount(operationID?)` | — | `Promise<number>` |
 | `getFirstUnreadMessage(conversationID, operationID?)` | `string` | `Promise<GetFirstUnreadMessageResult>` |
+| `getClientMsgIDsBySeqs(params, operationID?)` | `{ conversationID: string; seqs: number[] }` | `Promise<GetClientMsgIDsBySeqsResult>` |
 | `markConversationMessageAsRead(conversationID, operationID?)` | `string` | `Promise<void>` |
 | `markAllConversationMessageAsRead(operationID?)` | — | `Promise<void>` |
 | `pinMsg(conversationID, clientMsgID, operationID?)` | `string, string` | `Promise<void>` |
@@ -457,6 +458,14 @@ See `src/types/enum.ts` for all 22 enums.
   message: MessageItem | null;  // First unread message in conversation, or null if none
 }
 ```
+
+**GetClientMsgIDsBySeqsResult** — Result from `getClientMsgIDsBySeqs()`
+```typescript
+{
+  clientMsgIDs: Record<string, string>;  // seq (decimal string) -> clientMsgID; seqs without a message are absent
+}
+```
+Rejects with `OpenIMApiError` code `10002` when `conversationID` is empty, `seqs` is empty, or a seq is not a positive integer.
 
 **GroupItem** — Group metadata
 ```typescript

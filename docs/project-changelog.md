@@ -6,6 +6,21 @@ Format: `v<SDK_VERSION>` — `openimsdk-core <CORE_TAG>` — `<DATE>`
 
 ---
 
+## v1.0.0-rc56 — openimsdk-core 0.0.1-rc49 — 2026-12-25
+
+**New API. Bridge updated.**
+
+### Added
+- `getClientMsgIDsBySeqs({ conversationID, seqs })` → `GetClientMsgIDsBySeqsResult` (`{ clientMsgIDs: Record<string, string> }`) — clientMsgID of the messages at the given seqs (key: seq as a decimal string; a seq without a message is absent). Local messages answer first, the rest come from the server. Rejects with `OpenIMApiError` code `10002` when `conversationID` is empty, `seqs` is empty or a seq is not a positive integer; duplicate seqs are ignored
+- Types `GetClientMsgIDsBySeqsParams` (`{ conversationID: string; seqs: number[] }`) and `GetClientMsgIDsBySeqsResult`
+
+### Changed
+- Core: messages pulled by seq (`GetSeqMessage`, e.g. latest message and unread gap when opening the conversation list) are requested in batches of at most 200 seqs, 4 batches at a time; a conversation is never split across batches and one with more than 200 seqs gets its own batch. Accounts with many unread messages no longer hit the server's 4 MB response limit. No API change (openimsdk-core PR #132)
+- Core: support conversations (`sg_bot_` prefix) load history from the conversation's newest message on the server, also for a member who left (openimsdk-core PR #131)
+- `MessageType` full audit against core `0.0.1-rc49`: no content type missing. Values left by the audit are protocol opcodes, sync states, `*Begin`/`*End` range markers, size/duration limits, commented-out constants, and the legacy `Common`/`GroupMsg`/`SignalMsg`/`CustomNotification` (200–203) that no code in the core sends or handles
+
+---
+
 ## v1.0.0-rc55 — openimsdk-core 0.0.1-rc48 — 2026-12-11
 
 **No new API. Bridge unchanged.**
