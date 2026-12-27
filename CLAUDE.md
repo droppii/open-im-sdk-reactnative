@@ -12,13 +12,13 @@ Yarn 1 (`packageManager: yarn@1.22.15`), Node >= 16. Chạy từ gốc repo.
 | Cài không kèm pods | `yarn install --frozen-lockfile && yarn install --cwd example --frozen-lockfile` |
 | Type-check | `yarn typecheck` |
 | Lint | `yarn lint` |
-| Unit test | `yarn test` (Jest; repo chưa có file test nào) |
+| Unit test | `yarn test` (Jest 29, preset `react-native`; test đặt ở `__tests__/` cạnh mã, như `src/errors/__tests__/`) |
 | Build gói JS (`lib/`) | `yarn prepack` (`bob build`) |
 | Build app example Android (debug, arm64) | `yarn build:android` |
 | Build app example iOS (simulator) | `yarn build:ios` |
 | Chạy app example | `yarn example android` / `yarn example ios` |
 
-Lệnh build mà Ainery dùng để kiểm nằm ở `.engineering/workspace.json` (cài dependency rồi `yarn typecheck`). Repo không có workflow CI chạy trên pull request; `lefthook` chạy `tsc --noEmit` trước commit và commitlint cho commit message.
+Lệnh build và test mà Ainery dùng để kiểm nằm ở `.engineering/workspace.json` (cài dependency rồi `yarn typecheck`; cài dependency rồi `yarn test --ci`). Repo không có workflow CI chạy trên pull request; `lefthook` chạy `tsc --noEmit` trước commit và commitlint cho commit message.
 
 ## Layout
 
@@ -49,7 +49,7 @@ Lệnh build mà Ainery dùng để kiểm nằm ở `.engineering/workspace.jso
 
 - `native-libs/`, `.last-core-tag`: chỉ đổi trong một lần đồng bộ lõi.
 - `package.json` `version` và Git tag `v<version>`: chỉ đổi khi phát hành; `chat-mobile` pin theo tag này.
-- Kiểm trước khi merge: `yarn typecheck`, `yarn lint`; thay đổi bridge thì build app example trên cả Android và iOS (`yarn build:android`, `yarn build:ios`) và thử method/event trên thiết bị hoặc simulator. Ghi lệnh đã chạy và kết quả vào pull request; repo không có CI làm thay.
+- Kiểm trước khi merge: `yarn typecheck`, `yarn test`, `yarn lint`; thay đổi bridge thì build app example trên cả Android và iOS (`yarn build:android`, `yarn build:ios`) và thử method/event trên thiết bị hoặc simulator. Ghi lệnh đã chạy và kết quả vào pull request; repo không có CI làm thay.
 
 ## Delivery
 
