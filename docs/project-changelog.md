@@ -6,6 +6,16 @@ Format: `v<SDK_VERSION>` — `openimsdk-core <CORE_TAG>` — `<DATE>`
 
 ---
 
+## v1.0.0-rc57 — openimsdk-core 0.0.1-rc50 — 2026-12-27
+
+**No new API. Bridge unchanged.**
+
+### Changed
+- Core: each connection sends its core release tag as sdkVersion, so the server log shows which core build each client runs. No API change (openimsdk-core PR #133)
+- `MessageType` full audit against core `0.0.1-rc50`: no content type missing
+
+---
+
 ## v1.0.0-rc56 — openimsdk-core 0.0.1-rc49 — 2026-12-25
 
 **New API. Bridge updated.**
