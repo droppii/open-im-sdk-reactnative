@@ -6,6 +6,16 @@ Format: `v<SDK_VERSION>` — `openimsdk-core <CORE_TAG>` — `<DATE>`
 
 ---
 
+## v1.0.0-rc58 — openimsdk-core 0.0.1-rc51 — 2026-12-29
+
+**No new API. Bridge unchanged.**
+
+### Changed
+- Core (Android): API calls, uploads and the chat WebSocket now also trust the Let's Encrypt roots ISRG Root X1 and X2, which Android 7.0 does not ship. Before, every request there failed certificate verification and the app could not load the logged-in user. No API change (openimsdk-core PR #134)
+- `MessageType` full audit against core `0.0.1-rc51`: no content type missing (constants unchanged since `0.0.1-rc50`)
+
+---
+
 ## v1.0.0-rc57 — openimsdk-core 0.0.1-rc50 — 2026-12-27
 
 **No new API. Bridge unchanged.**
